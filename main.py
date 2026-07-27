@@ -1,18 +1,22 @@
-from src.config import settings
+from pathlib import Path
+
+from src.ingestion.loaders.pdf_loader import PDFLoader
 from src.logging import logger
 
 
 def main() -> None:
 
-    logger.info("Application started")
+    loader = PDFLoader()
 
-    logger.info(f"Application Name : {settings.app_name}")
-    logger.info(f"Version          : {settings.app_version}")
-    logger.info(f"Embedding Model  : {settings.embedding_model}")
-    logger.info(f"Chunk Size       : {settings.chunk_size}")
-    logger.info(f"Top K            : {settings.top_k}")
+    document = loader.load(
+        Path("data/raw_documents/sample.pdf")
+    )
 
-    logger.success("Configuration loaded successfully.")
+    logger.success("PDF loaded successfully!")
+
+    logger.info(f"Characters : {len(document.content)}")
+
+    logger.info(document.content[:1000])
 
 
 if __name__ == "__main__":
