@@ -1,22 +1,29 @@
 from pathlib import Path
 
-from src.ingestion.loaders.pdf_loader import PDFLoader
+from src.ingestion.loaders import LoaderFactory
 from src.logging import logger
 
 
-def main() -> None:
+def test(file_name: str):
 
-    loader = PDFLoader()
+    path = Path(f"data/raw_documents/{file_name}")
 
-    document = loader.load(
-        Path("data/raw_documents/sample.pdf")
-    )
+    loader = LoaderFactory.get_loader(path)
 
-    logger.success("PDF loaded successfully!")
+    document = loader.load(path)
 
-    logger.info(f"Characters : {len(document.content)}")
+    logger.success(file_name)
 
-    logger.info(document.content[:1000])
+    logger.info(document.content)
+
+
+def main():
+
+    test("sample.pdf")
+
+    test("sample.html")
+
+    test("sample.md")
 
 
 if __name__ == "__main__":
