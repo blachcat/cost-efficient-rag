@@ -56,6 +56,8 @@ class Settings(BaseSettings):
     # Retrieval
 
     top_k: int = Field(default=5)
+    
+    lancedb_uri: str
 
     similarity_threshold: float = Field(default=0.35)
 

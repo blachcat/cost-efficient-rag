@@ -62,13 +62,17 @@ class ChunkMetadata(BaseModel):
 
 class DocumentChunk(BaseModel):
     """
-    Represents a chunk that will be embedded.
+    Represents a chunk ready for embedding.
     """
 
     model_config = ConfigDict(extra="forbid")
 
     chunk_id: str
 
+    document_id: str
+
     text: str
+
+    embedding: list[float] | None = None
 
     metadata: ChunkMetadata

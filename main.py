@@ -1,29 +1,33 @@
 from pathlib import Path
 
+from src.ingestion.chunker import DocumentChunker
 from src.ingestion.loaders import LoaderFactory
 from src.logging import logger
 
 
-def test(file_name: str):
+def main():
 
-    path = Path(f"data/raw_documents/{file_name}")
+    path = Path("data/raw_documents/sample.pdf")
 
     loader = LoaderFactory.get_loader(path)
 
     document = loader.load(path)
 
-    logger.success(file_name)
+    chunker = DocumentChunker()
 
-    logger.info(document.content)
+    chunks = chunker.split(document)
 
+    logger.success(f"Chunks : {len(chunks)}")
 
-def main():
+    for chunk in chunks[:2]:
 
-    test("sample.pdf")
+        logger.info(f"Document ID : {chunk.document_id}")
 
-    test("sample.html")
+        logger.info(f"Chunk ID : {chunk.chunk_id}")
 
-    test("sample.md")
+        logger.info(f"Chunk Index : {chunk.metadata.chunk_index}")
+
+        logger.info("-" * 80)
 
 
 if __name__ == "__main__":
