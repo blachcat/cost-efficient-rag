@@ -8,6 +8,7 @@ from pathlib import Path
 import markdown
 from bs4 import BeautifulSoup
 
+from src.ingestion.cleaner import DocumentCleaner
 from src.models import DocumentMetadata, RawDocument
 
 from .base import BaseDocumentLoader
@@ -32,7 +33,9 @@ class MarkdownLoader(BaseDocumentLoader):
 
         soup = BeautifulSoup(html, "html.parser")
 
-        content = soup.get_text(separator="\n", strip=True)
+        content = DocumentCleaner.clean(
+            soup.get_text(separator="\n", strip=True)
+        )
 
         metadata = DocumentMetadata(
             source=str(file_path),

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+from src.ingestion.cleaner import DocumentCleaner
 from src.models import DocumentMetadata, RawDocument
 
 from .base import BaseDocumentLoader
@@ -33,7 +34,9 @@ class HTMLLoader(BaseDocumentLoader):
         for tag in soup(["script", "style", "noscript"]):
             tag.decompose()
 
-        content = soup.get_text(separator="\n", strip=True)
+        content = DocumentCleaner.clean(
+            soup.get_text(separator="\n", strip=True)
+        )
 
         metadata = DocumentMetadata(
             source=str(file_path),

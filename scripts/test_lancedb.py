@@ -1,19 +1,29 @@
-from src.vectorstore import LanceDBStore
-
-TABLE_NAME = "documents"
+from src.retrieval import Retriever
 
 
 def main():
 
-    store = LanceDBStore()
+    retriever = Retriever()
 
-    table = store.get_table(TABLE_NAME)
+    results = retriever.retrieve(
+        "What programming languages does Rahul know?"
+    )
 
-    print(f"Rows: {table.count_rows()}")
+    print(f"Retrieved {len(results)} chunks\n")
 
-    print()
+    for result in results:
 
-    print(table.head(3))
+        print("=" * 80)
+
+        print(f"Score : {result.score:.4f}")
+
+        print(f"Chunk : {result.chunk_index}")
+
+        print()
+
+        print(result.text[:300])
+
+        print()
 
 
 if __name__ == "__main__":

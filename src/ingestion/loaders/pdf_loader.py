@@ -4,9 +4,10 @@ PDF document loader.
 from datetime import UTC, datetime
 from pathlib import Path
 
-from pypdf import PdfReader
 
-from src.ingestion.cleaner import TextCleaner
+import fitz  # PyMuPDF
+
+from src.ingestion.cleaner import DocumentCleaner
 from src.models import DocumentMetadata, RawDocument
 
 from .base import BaseDocumentLoader
@@ -25,18 +26,21 @@ class PDFLoader(BaseDocumentLoader):
         if file_path.suffix.lower() != ".pdf":
             raise ValueError(f"Expected a PDF file, got: {file_path.suffix}")
 
-        reader = PdfReader(file_path)
+        document = fitz.open(file_path)
 
-        text = []
+        pages = []
 
-        for page in reader.pages:
-
-            page_text = page.extract_text()
+        for page in document:
+            page_text = page.get_text("text")
 
             if page_text:
-                text.append(page_text)
+                pages.append(page_text)
 
-        content = TextCleaner.clean("\n".join(text))
+        document.close()
+
+        content = DocumentCleaner.clean(
+            "\n".join(pages)
+        )
 
         metadata = DocumentMetadata(
             source=str(file_path),

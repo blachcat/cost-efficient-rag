@@ -1,45 +1,27 @@
-"""
-Text normalization utilities.
-
-This module cleans extracted text while preserving its meaning.
-"""
-
 import re
 
 
-class TextCleaner:
+class DocumentCleaner:
     """
-    Utility class for text normalization.
+    Cleans extracted document text.
     """
 
     @staticmethod
     def clean(text: str) -> str:
-        """
-        Clean extracted document text.
-
-        Args:
-            text: Raw extracted text.
-
-        Returns:
-            Cleaned text.
-        """
-
         if not text:
             return ""
 
         # Normalize line endings
-        text = text.replace("\r\n", "\n").replace("\r", "\n")
+        text = text.replace("\r\n", "\n")
+        text = text.replace("\r", "\n")
 
-        # Replace tabs with spaces
-        text = text.replace("\t", " ")
+        # Remove common PDF artifacts
+        text = re.sub(r"[^\x09\x0A\x0D\x20-\x7E]", " ", text)
 
-        # Remove trailing spaces
-        text = re.sub(r"[ \t]+$", "", text, flags=re.MULTILINE)
+        # Remove multiple spaces
+        text = re.sub(r"[ \t]+", " ", text)
 
-        # Collapse multiple spaces
-        text = re.sub(r"[ ]{2,}", " ", text)
-
-        # Collapse 3+ blank lines into 2
+        # Remove excessive blank lines
         text = re.sub(r"\n{3,}", "\n\n", text)
 
         return text.strip()

@@ -1,0 +1,130 @@
+[
+    {
+        "question": "What programming languages does Rahul know?",
+        "expected": "C++, Python, JavaScript, SQL, HTML, CSS",
+        "answer": "Based on the provided context, the languages Rahul knows are:\n\n* C++\n* Python\n* JavaScript\n* SQL\n* HTML\n* CSS",
+        "retrieval_time_ms": 137.2525000006135,
+        "generation_time_ms": 7182.957799999713,
+        "total_time_ms": 7320.210300000326,
+        "model": "gemini-3.5-flash",
+        "citations": [
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 1
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 0
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 4
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 2
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 3
+            }
+        ],
+        "is_match": false
+    },
+    {
+        "question": "What is Rahul's CGPA?",
+        "expected": "8.85",
+        "answer": "Rahul's CGPA is 8.85.",
+        "retrieval_time_ms": 79.64979999997013,
+        "generation_time_ms": 6225.622699999803,
+        "total_time_ms": 6305.272499999774,
+        "model": "gemini-3.5-flash",
+        "citations": [
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 0
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 1
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 5
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 2
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 4
+            }
+        ],
+        "is_match": true
+    },
+    {
+        "question": "Which cloud platform has Rahul used?",
+        "expected": "AWS",
+        "answer": "I couldn't find that information in the provided documents.",
+        "retrieval_time_ms": 163.2592999994813,
+        "generation_time_ms": 8516.191800001252,
+        "total_time_ms": 8679.451100000733,
+        "model": "gemini-3.5-flash",
+        "citations": [
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 3
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 1
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 4
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 2
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 5
+            }
+        ],
+        "is_match": false
+    },
+    {
+        "question": "Name one cybersecurity project.",
+        "expected": "Website Vulnerability Scanner",
+        "answer": "One cybersecurity project mentioned in the context is the **Website Vulnerability Scanner**, which is a web application built using Flask, OWASP ZAP, and MongoDB to scan websites for vulnerabilities and generate security reports.",
+        "retrieval_time_ms": 84.60870000089926,
+        "generation_time_ms": 11838.271500000701,
+        "total_time_ms": 11922.8802000016,
+        "model": "gemini-3.5-flash",
+        "citations": [
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 1
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 3
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 4
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 2
+            },
+            {
+                "source": "data\\raw_documents\\sample.pdf",
+                "chunk": 5
+            }
+        ],
+        "is_match": true
+    }
+]

@@ -66,6 +66,9 @@ class Settings(BaseSettings):
     log_level: str = Field(default="INFO")
 
     log_dir: str = Field(default="./logs")
+    
+    gemini_api_key: str
+    gemini_model: str = "gemini-2.5-flash"
 
 
 @lru_cache

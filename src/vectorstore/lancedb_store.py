@@ -33,5 +33,49 @@ class LanceDBStore:
             schema=self.schema,
         )
 
-    def insert(self, table, rows: list[dict]):
-        table.add(rows)
+    def insert(self, table, rows: list[dict]) -> int:
+        """
+        Insert only new chunks.
+        Returns number of inserted rows.
+        """
+
+        existing_ids = self.get_existing_chunk_ids(table)
+
+        new_rows = [
+            row
+            for row in rows
+            if row["chunk_id"] not in existing_ids
+        ]
+
+        if new_rows:
+            table.add(new_rows)
+
+        return len(new_rows)
+    
+    def get_existing_chunk_ids(self, table) -> set[str]:
+        """
+        Return all existing chunk IDs.
+        """
+
+        data = table.to_pandas()
+
+        if data.empty:
+            return set()
+
+        return set(data["chunk_id"].tolist())
+    
+    def search(
+    self,
+    table,
+    query_vector: list[float],
+    top_k: int,
+):
+        """
+        Perform vector similarity search.
+        """
+
+        return (
+            table.search(query_vector)
+            .limit(top_k)
+            .to_list()
+        )

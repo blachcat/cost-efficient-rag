@@ -53,12 +53,12 @@ def main():
             }
         )
 
-    store.insert(
+    inserted = store.insert(
     table,
     records,
 )
 
-    print(f"Inserted {len(records)} chunks.")
+    print(f"Inserted {inserted} new chunks.")
 
 
 if __name__ == "__main__":
